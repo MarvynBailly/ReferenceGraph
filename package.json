@@ -1,0 +1,22 @@
+{
+  "name": "refgraph",
+  "version": "1.0.0",
+  "description": "Recursive reference explorer — visualize citation networks from DOIs, PDFs, and Zotero",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "keywords": ["citations", "references", "graph", "doi", "zotero", "research"],
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "d3": "^7.9.0",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.0.1",
+    "vite": "^8.0.3"
+  }
+}

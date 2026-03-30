@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RefGraph — Recursive Reference Explorer</title>
+  <link rel="icon" type="image/svg+xml" href="../public/favicon.svg" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #0D1117;
+      color: #E6EDF3;
+      font-family: 'Syne', 'Segoe UI', sans-serif;
+      line-height: 1.6;
+    }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 80px 24px 60px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .hero-logo {
+      width: 72px; height: 72px; border-radius: 16px;
+      background: linear-gradient(135deg, #58A6FF, #B07CE8);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 36px; font-weight: 800; color: #fff;
+      margin-bottom: 24px;
+    }
+    .hero h1 {
+      font-size: 48px; font-weight: 800; letter-spacing: -0.03em;
+      margin-bottom: 12px;
+    }
+    .hero p {
+      font-size: 18px; color: #8B949E; max-width: 520px; margin: 0 auto 32px;
+    }
+    .hero-cta {
+      display: inline-block; padding: 14px 32px; border-radius: 10px;
+      background: linear-gradient(135deg, #58A6FF, #B07CE8);
+      color: #fff; font-weight: 700; font-size: 15px; text-decoration: none;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .hero-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(88, 166, 255, 0.3);
+    }
+
+    /* Screenshot */
+    .screenshot {
+      max-width: 960px; margin: 0 auto 80px; padding: 0 24px;
+    }
+    .screenshot img {
+      width: 100%; border-radius: 12px;
+      border: 1px solid #30363D;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    }
+
+    /* Features */
+    .features {
+      max-width: 960px; margin: 0 auto; padding: 0 24px 80px;
+    }
+    .features h2 {
+      text-align: center; font-size: 32px; font-weight: 800;
+      margin-bottom: 48px; letter-spacing: -0.02em;
+    }
+    .feature-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+    .feature-card {
+      background: #161B22; border: 1px solid #30363D; border-radius: 12px;
+      padding: 28px; transition: border-color 0.2s;
+    }
+    .feature-card:hover { border-color: #58A6FF44; }
+    .feature-card h3 {
+      font-size: 16px; font-weight: 700; margin-bottom: 8px;
+    }
+    .feature-card p {
+      font-size: 14px; color: #8B949E; line-height: 1.7;
+    }
+    .feature-card .badge {
+      display: inline-block; font-size: 11px; padding: 2px 10px;
+      border-radius: 20px; margin-bottom: 14px;
+    }
+
+    /* Views section */
+    .views {
+      max-width: 960px; margin: 0 auto; padding: 0 24px 80px;
+    }
+    .views h2 {
+      text-align: center; font-size: 32px; font-weight: 800;
+      margin-bottom: 48px; letter-spacing: -0.02em;
+    }
+    .view-row {
+      display: flex; gap: 32px; align-items: center;
+      margin-bottom: 48px; flex-wrap: wrap;
+    }
+    .view-row:nth-child(even) { flex-direction: row-reverse; }
+    .view-img {
+      flex: 1; min-width: 300px;
+    }
+    .view-img img {
+      width: 100%; border-radius: 10px;
+      border: 1px solid #30363D;
+    }
+    .view-text {
+      flex: 1; min-width: 260px;
+    }
+    .view-text h3 {
+      font-size: 22px; font-weight: 700; margin-bottom: 10px;
+    }
+    .view-text p {
+      font-size: 14px; color: #8B949E; line-height: 1.8;
+    }
+
+    /* Quick start */
+    .quickstart {
+      max-width: 640px; margin: 0 auto; padding: 0 24px 80px;
+      text-align: center;
+    }
+    .quickstart h2 {
+      font-size: 32px; font-weight: 800; margin-bottom: 24px;
+      letter-spacing: -0.02em;
+    }
+    .quickstart pre {
+      text-align: left; background: #161B22; border: 1px solid #30363D;
+      border-radius: 10px; padding: 20px 24px; font-size: 13px;
+      color: #58A6FF; overflow-x: auto; margin-bottom: 24px;
+    }
+    .quickstart pre span { color: #8B949E; }
+
+    /* Footer */
+    footer {
+      text-align: center; padding: 40px 24px; border-top: 1px solid #30363D;
+      color: #8B949E; font-size: 13px;
+    }
+    footer a { color: #58A6FF; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+  <div class="hero">
+    <div class="hero-logo">R</div>
+    <h1>RefGraph</h1>
+    <p>Recursive reference explorer — visualize citation networks from DOIs, PDFs, and Zotero.</p>
+    <a href="https://github.com/marvynbailly/RefGraph" class="hero-cta">View on GitHub</a>
+  </div>
+
+  <div class="screenshot">
+    <img src="assets/graph-view.png" alt="RefGraph showing a citation network graph" />
+  </div>
+
+  <div class="features">
+    <h2>Features</h2>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="badge mono" style="background:#58A6FF18;color:#58A6FF;">Input</div>
+        <h3>Multiple input sources</h3>
+        <p>Paste DOIs for instant lookup via CrossRef, upload PDFs for AI-powered extraction, or import directly from your Zotero library.</p>
+      </div>
+      <div class="feature-card">
+        <div class="badge mono" style="background:#50C87818;color:#50C878;">Explore</div>
+        <h3>Recursive exploration</h3>
+        <p>Double-click any reference node to expand it as a full paper with its own references. Follow citation chains as deep as you want.</p>
+      </div>
+      <div class="feature-card">
+        <div class="badge mono" style="background:#FFD93D18;color:#FFD93D;">Discover</div>
+        <h3>Shared references</h3>
+        <p>Automatically detects overlapping citations between papers. Find the foundational works that connect different research threads.</p>
+      </div>
+      <div class="feature-card">
+        <div class="badge mono" style="background:#B07CE818;color:#B07CE8;">Visualize</div>
+        <h3>Five view modes</h3>
+        <p>Graph, Timeline, Tree, Overlap, and List views — each offers a different lens on your citation data.</p>
+      </div>
+      <div class="feature-card">
+        <div class="badge mono" style="background:#E8675A18;color:#E8675A;">Filter</div>
+        <h3>Year filtering & search</h3>
+        <p>Filter references by publication year. Search and highlight matching nodes across all views.</p>
+      </div>
+      <div class="feature-card">
+        <div class="badge mono" style="background:#4ECDC418;color:#4ECDC4;">Customize</div>
+        <h3>Tunable graph physics</h3>
+        <p>Adjust repulsion strength, link distance, node size, and label style. Collapse the sidebar for a full-screen graph experience.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="views">
+    <h2>Views</h2>
+    <div class="view-row">
+      <div class="view-img">
+        <img src="assets/timeline-view.png" alt="Timeline view" />
+      </div>
+      <div class="view-text">
+        <h3>Timeline</h3>
+        <p>See when references were published across a zoomable time axis. Each paper gets its own color-coded lane. Zoom in with Ctrl+scroll to see individual years.</p>
+      </div>
+    </div>
+    <div class="view-row">
+      <div class="view-img">
+        <img src="assets/overlap-view.png" alt="Overlap analysis" />
+      </div>
+      <div class="view-text">
+        <h3>Overlap Analysis</h3>
+        <p>Instantly discover which references appear across multiple papers. Color-coded badges show which papers share each citation — revealing the intellectual common ground.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="quickstart">
+    <h2>Quick Start</h2>
+    <pre><span># Clone and run</span>
+git clone https://github.com/marvynbailly/RefGraph.git
+cd RefGraph
+npm install
+npm run dev</pre>
+    <p style="color:#8B949E;font-size:14px;">Open <code class="mono" style="color:#58A6FF;">localhost:5173</code> and paste a DOI to get started.</p>
+  </div>
+
+  <footer>
+    <p>Built with React, D3.js, and Vite &mdash; <a href="https://github.com/marvynbailly/RefGraph">GitHub</a></p>
+  </footer>
+
+</body>
+</html>
