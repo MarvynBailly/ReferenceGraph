@@ -1,7 +1,7 @@
 {
   "name": "refgraph",
   "version": "1.0.0",
-  "description": "Recursive reference explorer — visualize citation networks from DOIs, PDFs, and Zotero",
+  "description": "Recursive reference explorer — visualize citation networks from DOIs and Zotero",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
