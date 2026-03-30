@@ -56,8 +56,8 @@ RefGraph provides five ways to explore your citation data:
 ## Quick start
 
 ```bash
-git clone https://github.com/marvynbailly/RefGraph.git
-cd RefGraph
+git clone https://github.com/marvynbailly/ReferenceGraph.git
+cd ReferenceGraph
 npm install
 npm run dev
 ```
